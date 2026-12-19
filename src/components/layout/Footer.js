@@ -1,4 +1,5 @@
 import Link from "next/link";
+import AuthorSocialLinks from "@/components/blog/AuthorSocialLinks";
 import { getPublishedCategories } from "@/data/blog";
 import { siteConfig } from "@/lib/seo/site-config";
 
@@ -27,6 +28,7 @@ export default function Footer() {
                         Questions or corrections? Contact us at{" "}
                         <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>.
                     </p>
+                    <AuthorSocialLinks compact />
                 </div>
                 <nav className="footer-links" aria-label="Trust and site information">
                     {categories.map((category) => (

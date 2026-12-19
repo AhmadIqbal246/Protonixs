@@ -25,7 +25,7 @@ export const authors = [
         name: "M. Ahmad Iqbal",
         role: "Founder, Protonixs",
         bio: "M. Ahmad Iqbal is the founder of Protonixs, a full-stack developer based in Lahore, Pakistan.",
-        image: "/OurTeam/Ahmad linked in.png",
+        image: "/OurTeam/ahmad-iqbal.png",
         email: "ahmad@protonixs.com",
     },
 ];

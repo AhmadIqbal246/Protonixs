@@ -10,6 +10,7 @@ import {
     authors,
     categories,
     getAllPosts,
+    getAllTags,
     getPostBySlug,
     slugifyTag,
 } from "@/data/blog";
@@ -28,6 +29,8 @@ export default function BlogPostPage({ params }) {
     const relatedPosts = getAllPosts()
         .filter((item) => item.slug !== post.slug && item.category === post.category)
         .slice(0, 3);
+    const existingTagSlugs = new Set(getAllTags().map((tag) => tag.slug));
+    const visibleTags = (post.tags || []).filter((tag) => existingTagSlugs.has(slugifyTag(tag)));
     const breadcrumbs = [
         { name: "Home", path: "/" },
         { name: "Articles", path: "/blog" },
@@ -74,9 +77,9 @@ export default function BlogPostPage({ params }) {
                             {post.content}
                         </ReactMarkdown>
                     </div>
-                    {post.tags?.length ? (
+                    {visibleTags.length ? (
                         <div className="tag-list" aria-label="Article tags">
-                            {post.tags.map((tag) => (
+                            {visibleTags.map((tag) => (
                                 <Link className="tag-chip" href={`/tag/${slugifyTag(tag)}`} key={tag}>
                                     {tag}
                                 </Link>

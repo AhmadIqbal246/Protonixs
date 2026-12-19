@@ -28,6 +28,7 @@ export default function AuthorsPage() {
                                 alt={`Portrait of ${author.name}`}
                                 className="author-photo"
                                 height={68}
+                                sizes="68px"
                                 src={author.image}
                                 width={68}
                             />

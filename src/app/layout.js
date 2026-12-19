@@ -30,8 +30,13 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
     return (
-        <html lang="en" className={inter.variable} data-theme="light">
+        <html lang="en" className={inter.variable} data-theme="light" suppressHydrationWarning>
             <head>
+                <script
+                    dangerouslySetInnerHTML={{
+                        __html: `(function(){try{var t=localStorage.getItem("protonixs-theme");if(t==="dark"||t==="light"){document.documentElement.dataset.theme=t;}}catch(e){}})();`,
+                    }}
+                />
                 {adsenseClientId ? (
                     <script
                         async

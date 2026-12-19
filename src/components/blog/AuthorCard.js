@@ -1,18 +1,24 @@
 import Image from "next/image";
 import Link from "next/link";
+import AuthorSocialLinks from "@/components/blog/AuthorSocialLinks";
 import {
     AUTHOR_BIO,
     AUTHOR_LOCATION,
     AUTHOR_NAME,
     AUTHOR_PHOTO,
     AUTHOR_ROLE,
+    AUTHOR_SHORT_BIO,
     AUTHOR_SLUG,
-    GITHUB_URL,
-    LINKEDIN_URL,
 } from "@/config/site";
 
-export default function AuthorCard({ heading = "p", photoSize = 68, priority = false }) {
+export default function AuthorCard({
+    heading = "p",
+    photoSize = 68,
+    priority = false,
+    variant = "article",
+}) {
     const HeadingTag = heading;
+    const bio = variant === "full" ? AUTHOR_BIO : AUTHOR_SHORT_BIO;
     return (
         <aside className="author-card">
             <Image
@@ -20,6 +26,7 @@ export default function AuthorCard({ heading = "p", photoSize = 68, priority = f
                 className="author-photo"
                 height={photoSize}
                 priority={priority}
+                sizes={`${photoSize}px`}
                 src={AUTHOR_PHOTO}
                 width={photoSize}
             />
@@ -28,16 +35,12 @@ export default function AuthorCard({ heading = "p", photoSize = 68, priority = f
                     {heading === "h1" ? AUTHOR_NAME : <Link href={`/authors/${AUTHOR_SLUG}`}>{AUTHOR_NAME}</Link>}
                 </HeadingTag>
                 <p>{AUTHOR_ROLE}</p>
-                <p>{AUTHOR_LOCATION}</p>
-                <p>{AUTHOR_BIO}</p>
-                {LINKEDIN_URL ? (
-                    <p>
-                        <a href={LINKEDIN_URL} rel="noopener noreferrer" target="_blank">LinkedIn</a>
-                    </p>
-                ) : null}
-                {GITHUB_URL ? (
-                    <p>
-                        <a href={GITHUB_URL} rel="noopener noreferrer" target="_blank">GitHub</a>
+                {variant === "full" ? <p>{AUTHOR_LOCATION}</p> : null}
+                <p>{bio}</p>
+                <AuthorSocialLinks />
+                {variant === "article" ? (
+                    <p className="author-more">
+                        <Link href={`/authors/${AUTHOR_SLUG}`}>More about the author →</Link>
                     </p>
                 ) : null}
             </div>

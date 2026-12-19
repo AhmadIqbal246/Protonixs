@@ -1,7 +1,8 @@
 import Link from "next/link";
 import EditorialPage from "@/components/pages/EditorialPage";
+import AuthorSocialLinks from "@/components/blog/AuthorSocialLinks";
 import { siteConfig } from "@/lib/seo/site-config";
-import { AUTHOR_NAME, GITHUB_URL, LINKEDIN_URL } from "@/config/site";
+import { AUTHOR_MEDIUM_BIO } from "@/config/site";
 
 export default function AboutPage() {
     return (
@@ -27,23 +28,8 @@ export default function AboutPage() {
                 <Link href="/contact">contact us</Link> with a question or correction.
             </p>
             <h2>Who writes this</h2>
-            <p>
-                {AUTHOR_NAME} is the founder of Protonixs and a full-stack developer based in
-                Lahore, Pakistan. He writes the articles on this journal from first-hand
-                development work.
-                {LINKEDIN_URL ? (
-                    <>
-                        {" "}
-                        <a href={LINKEDIN_URL} rel="noopener noreferrer" target="_blank">LinkedIn</a>
-                    </>
-                ) : null}
-                {GITHUB_URL ? (
-                    <>
-                        {" "}
-                        <a href={GITHUB_URL} rel="noopener noreferrer" target="_blank">GitHub</a>
-                    </>
-                ) : null}
-            </p>
+            <p>{AUTHOR_MEDIUM_BIO}</p>
+            <AuthorSocialLinks />
             <h2>Editorial policy</h2>
             <p>
                 Articles are based on first-hand development work. AI tools may assist with
