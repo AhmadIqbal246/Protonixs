@@ -7,6 +7,7 @@ import { Moon, Sun } from "lucide-react";
 export default function Navbar({ categories = [] }) {
     const [menuOpen, setMenuOpen] = useState(false);
     const [theme, setTheme] = useState("light");
+    const [mounted, setMounted] = useState(false);
     useEffect(() => {
         try {
             const savedTheme = window.localStorage.getItem("protonixs-theme");
@@ -19,6 +20,7 @@ export default function Navbar({ categories = [] }) {
         } catch {
             setTheme("light");
         }
+        setMounted(true);
     }, []);
     function toggleTheme() {
         const currentTheme = document.documentElement.dataset.theme === "dark" ? "dark" : "light";
@@ -53,7 +55,7 @@ export default function Navbar({ categories = [] }) {
                         aria-label={`Switch to ${theme === "light" ? "dark" : "light"} theme`}
                         title={`Switch to ${theme === "light" ? "dark" : "light"} theme`}
                     >
-                        {theme === "light" ? <Moon aria-hidden="true" /> : <Sun aria-hidden="true" />}
+                        {!mounted || theme === "light" ? <Moon aria-hidden="true" /> : <Sun aria-hidden="true" />}
                     </button>
                     <button
                         className="menu-toggle"

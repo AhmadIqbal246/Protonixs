@@ -1,5 +1,28 @@
 import { siteConfig } from "./site-config";
-import { AUTHOR_NAME, AUTHOR_SLUG } from "@/config/site";
+import {
+    AUTHOR_NAME,
+    AUTHOR_PHOTO,
+    AUTHOR_ROLE,
+    AUTHOR_SLUG,
+    GITHUB_URL,
+    LINKEDIN_URL,
+} from "@/config/site";
+
+export function personSchema() {
+    return {
+        "@type": "Person",
+        name: AUTHOR_NAME,
+        jobTitle: AUTHOR_ROLE,
+        url: `${siteConfig.url}/authors/${AUTHOR_SLUG}`,
+        image: `${siteConfig.url}${AUTHOR_PHOTO}`,
+        address: {
+            "@type": "PostalAddress",
+            addressLocality: "Lahore",
+            addressCountry: "PK",
+        },
+        sameAs: [LINKEDIN_URL, GITHUB_URL].filter(Boolean),
+    };
+}
 
 export function organizationSchema() {
     return {
@@ -10,8 +33,11 @@ export function organizationSchema() {
         url: siteConfig.url,
         email: siteConfig.email,
         telephone: siteConfig.phone,
-        founder: { "@type": "Person", name: AUTHOR_NAME },
-        sameAs: siteConfig.sameAs,
+        founder: personSchema(),
+        sameAs: [
+            ...[LINKEDIN_URL, GITHUB_URL].filter(Boolean),
+            ...siteConfig.sameAs.filter((url) => url !== LINKEDIN_URL && url !== GITHUB_URL),
+        ],
         logo: `${siteConfig.url}${siteConfig.logo}`,
     };
 }
@@ -47,7 +73,7 @@ export function websiteSchema() {
         "@type": "WebSite",
         name: `${siteConfig.name} Journal`,
         url: siteConfig.url,
-        publisher: { "@type": "Organization", name: siteConfig.name },
+        publisher: { "@type": "Organization", name: siteConfig.name, url: siteConfig.url },
         potentialAction: {
             "@type": "SearchAction",
             target: `${siteConfig.url}/blog?q={search_term_string}`,
@@ -57,8 +83,6 @@ export function websiteSchema() {
 }
 
 export function articleSchema(post) {
-    const authorName = post.authorName || AUTHOR_NAME;
-    const authorSlug = post.author || AUTHOR_SLUG;
     return {
         "@context": "https://schema.org",
         "@type": "Article",
@@ -67,18 +91,24 @@ export function articleSchema(post) {
         datePublished: post.date,
         dateModified: post.updated || post.date,
         articleSection: post.category,
-        author: {
-            "@type": "Person",
-            name: authorName,
-            url: `${siteConfig.url}/authors/${authorSlug}`,
-        },
+        author: personSchema(),
         publisher: {
             "@type": "Organization",
             name: "Protonixs",
+            url: siteConfig.url,
             logo: { "@type": "ImageObject", url: `${siteConfig.url}${siteConfig.logo}` },
         },
         mainEntityOfPage: `${siteConfig.url}/blog/${post.slug}`,
         image: `${siteConfig.url}/blog/${post.slug}/opengraph-image`,
+    };
+}
+
+export function profilePageSchema() {
+    return {
+        "@context": "https://schema.org",
+        "@type": "ProfilePage",
+        url: `${siteConfig.url}/authors/${AUTHOR_SLUG}`,
+        mainEntity: personSchema(),
     };
 }
 

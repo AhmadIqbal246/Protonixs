@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { authors } from "@/data/blog";
+import { authors, getAllTags, slugifyTag } from "@/data/blog";
 
 function formatDate(date) {
     return new Intl.DateTimeFormat("en", { dateStyle: "long", timeZone: "UTC" })
@@ -18,6 +18,7 @@ export default function PostListing({
     headingLevel = "h1",
 }) {
     const HeadingTag = headingLevel;
+    const existingTagSlugs = new Set(getAllTags().map((tag) => tag.slug));
     return (
         <>
             <header className="page-intro">
@@ -58,12 +59,12 @@ export default function PostListing({
                                 </div>
                                 <h2><Link href={`/blog/${post.slug}`}>{post.title}</Link></h2>
                                 <p>{post.description}</p>
-                                {post.tags?.length ? (
+                                {post.tags?.some((tag) => existingTagSlugs.has(slugifyTag(tag))) ? (
                                     <div aria-label="Article tags" className="tag-list">
-                                        {post.tags.map((tag) => (
+                                        {post.tags.filter((tag) => existingTagSlugs.has(slugifyTag(tag))).map((tag) => (
                                             <Link
                                                 className="tag-chip"
-                                                href={`/tag/${tag.toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}`}
+                                                href={`/tag/${slugifyTag(tag)}`}
                                                 key={tag}
                                             >
                                                 {tag}
