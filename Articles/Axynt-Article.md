@@ -220,13 +220,9 @@ Although it may seem expedient to filter data on the front-end, this is not reli
 
 Additional information
 
-Should you be developing a marketplace and also face challenges with over-whelming displays, please do leave a comment below. How does your app handle temporary chat projects and display them within project lists?
+Should you be developing a marketplace and also face challenges with over-whelming displays, get in touch via the contact page. How does your app handle temporary chat projects and display them within project lists?
 
 You may also be interested in reading how the SafeBill escrow system releases seller payments for project milestones once clients have approved relevant stages.
-
-About me
-
-I design and develop SafeBill (safebill.fr) for FalconXoft / Protonixs. My blog examines payment, escrow and marketplace subjects and draws from my development experience.
 
 Published: 2026-11-26
 

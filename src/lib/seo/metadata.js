@@ -4,37 +4,37 @@ export function buildMetadata({
     title,
     description,
     path = "",
-    keywords = [],
     noIndex = false,
+    follow = true,
     type = "website",
+    image,
 }) {
-    const url = `${siteConfig.url}${path}`;
-    const image = `${siteConfig.url}${siteConfig.defaultOgImage}`;
+    const url = `${siteConfig.url}${path === "/" ? "" : path}`;
+    const ogImage = image || `${siteConfig.url}${siteConfig.defaultOgImage}`;
     return {
         title,
         description,
-        keywords: [...siteConfig.keywords, ...keywords],
         alternates: {
-            canonical: url,
+            canonical: url || siteConfig.url,
             types: { "application/rss+xml": `${siteConfig.url}/feed.xml` },
         },
         openGraph: {
             title,
             description,
-            url,
+            url: url || siteConfig.url,
             siteName: `${siteConfig.name} Journal`,
             locale: siteConfig.locale,
             type,
-            images: [{ url: image, width: 1200, height: 630, alt: `${siteConfig.name} Journal` }],
+            images: [{ url: ogImage, width: 1200, height: 630, alt: title }],
         },
         twitter: {
             card: "summary_large_image",
             title,
             description,
-            images: [image],
+            images: [ogImage],
         },
         robots: noIndex
-            ? { index: false, follow: false }
+            ? { index: false, follow, googleBot: { index: false, follow } }
             : { index: true, follow: true, googleBot: { index: true, follow: true } },
     };
 }
@@ -47,7 +47,7 @@ export const pageMetadata = {
     }),
     about: buildMetadata({
         title: "About | Protonixs Journal",
-        description: "Learn who publishes Protonixs Journal and what the site covers.",
+        description: "Learn who publishes Protonixs Journal, who writes the articles, and how the editorial process works.",
         path: "/about",
     }),
     contact: buildMetadata({
@@ -70,6 +70,7 @@ export const pageMetadata = {
         description: "The requested page could not be found.",
         path: "/404",
         noIndex: true,
+        follow: false,
     }),
 };
 
@@ -78,7 +79,7 @@ export function buildBlogPostMetadata(post) {
         title: `${post.title} | Protonixs Journal`,
         description: post.description,
         path: `/blog/${post.slug}`,
-        keywords: post.tags || [],
         type: "article",
+        image: `${siteConfig.url}/blog/${post.slug}/opengraph-image`,
     });
 }

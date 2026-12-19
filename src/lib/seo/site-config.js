@@ -1,9 +1,19 @@
+import {
+    ADSENSE_CLIENT,
+    AUTHOR_EMAIL,
+    AUTHOR_NAME,
+    GITHUB_URL,
+    LINKEDIN_URL,
+} from "@/config/site";
+
+export { ADSENSE_CLIENT, GITHUB_URL, LINKEDIN_URL };
+
 export const siteConfig = {
     name: "Protonixs",
     legalName: "Protonixs",
     url: "https://www.protonixs.com",
-    owner: "Ahmad Iqbal",
-    email: "ahmad@protonixs.com",
+    owner: AUTHOR_NAME,
+    email: AUTHOR_EMAIL,
     logo: "/p-logo.png",
     phone: "+923150401307",
     address: {
@@ -18,19 +28,14 @@ export const siteConfig = {
         longitude: 74.2728,
     },
     sameAs: [
-        "https://github.com/AhmadIqbal246",
+        ...(GITHUB_URL ? [GITHUB_URL] : []),
+        ...(LINKEDIN_URL ? [LINKEDIN_URL] : []),
         "https://www.linkedin.com/company/protonixs",
         "https://www.facebook.com/share/1AVCKR2WJd/",
         "https://www.instagram.com/protonixs",
     ],
     defaultOgImage: "/p-logo.png",
     locale: "en_US",
-    keywords: [
-        "AI tools",
-        "web development",
-        "technology guides",
-        "Protonixs Journal",
-    ],
 };
 
 export const servicesSchema = [

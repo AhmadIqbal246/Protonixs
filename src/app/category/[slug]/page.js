@@ -1,41 +1,39 @@
 import { notFound } from "next/navigation";
-import Navbar from "@/components/layout/Navbar";
+import SiteHeader from "@/components/layout/SiteHeader";
 import Footer from "@/components/layout/Footer";
 import Breadcrumbs from "@/components/common/Breadcrumbs";
 import PostListing from "@/components/blog/PostListing";
-import { categories, getCategoryBySlug, getPostsByCategory } from "@/data/blog";
+import { getCategoryBySlug, getPostsByCategory, getPublishedCategories } from "@/data/blog";
 import { buildMetadata } from "@/lib/seo/metadata";
 
-const pageSize = 8;
+export const dynamicParams = false;
 
 export function generateStaticParams() {
-    return categories.map(({ slug }) => ({ slug }));
+    return getPublishedCategories().map(({ slug }) => ({ slug }));
 }
 
 export async function generateMetadata({ params }) {
     const category = getCategoryBySlug(params.slug);
-    if (!category) {
+    const posts = category ? getPostsByCategory(category.slug) : [];
+    if (!category || posts.length === 0) {
         return { title: "Category Not Found | Protonixs Journal", robots: { index: false, follow: false } };
     }
     return buildMetadata({
         title: `${category.name} | Protonixs Journal`,
         description: category.description,
         path: `/category/${category.slug}`,
-        noIndex: getPostsByCategory(category.slug).length === 0,
     });
 }
 
-export default function CategoryPage({ params, searchParams = {} }) {
+export default function CategoryPage({ params }) {
     const category = getCategoryBySlug(params.slug);
     if (!category) notFound();
-    const page = Math.max(1, Number.parseInt(searchParams.page, 10) || 1);
     const posts = getPostsByCategory(category.slug);
-    const pageCount = Math.max(1, Math.ceil(posts.length / pageSize));
-    if (posts.length && page > pageCount) notFound();
+    if (!posts.length) notFound();
     return (
         <div className="site-shell">
-            <Navbar />
-            <main className="site-main">
+            <SiteHeader />
+            <main className="site-main" id="main-content">
                 <Breadcrumbs items={[
                     { name: "Home", path: "/" },
                     { name: "Articles", path: "/blog" },
@@ -44,9 +42,7 @@ export default function CategoryPage({ params, searchParams = {} }) {
                 <PostListing
                     title={category.name}
                     description={category.description}
-                    posts={posts.slice((page - 1) * pageSize, page * pageSize)}
-                    currentPage={page}
-                    pageCount={pageCount}
+                    posts={posts}
                     basePath={`/category/${category.slug}`}
                 />
             </main>

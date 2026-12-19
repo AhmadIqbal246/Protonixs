@@ -20,11 +20,11 @@ Having experienced this as both a seller and a buyer I created SafeBill. I made 
 
 Within this blog post I describe how our payment functionality was developed for SafeBill. Including my original ideas, what did not work and then what did. I also candidly analyse how far we went with our payment functionality. Please note that I am not neutral in my analysis as I have analysed the source code.
 
-In short;
+## In short
 
 Following a client’s approval of a quote, a sum equal to the quote is placed into escrow. Once a seller has completed a stage, they ask for payment. This is then approved by the client. Payment is then released from escrow. Following this there is a seven day interval and then payment is made into the seller’s Stripe Connect account.
 
-Requirements
+## Requirements
 
 Please note that to fully understand this blog post, you will require:
 
@@ -38,7 +38,7 @@ Some knowledge of Django, Django REST Framework and Stripe to analyse our backen
 
 This blog post targets those selling within the marketplace and also developers interested in analysing how our marketplace processes escrow payment releases.
 
-What is SafeBill?
+## What is SafeBill?
 
 It is a marketplace for professionals. Clients search for and ask for quotes from professionals. Clients then pay for a professional’s work. Professionals in turn perform work and are paid for it. Rather than clients making payments directly to professionals, money is escrowed by the marketplace. This is then released by the client for each stage of a project.
 
@@ -46,7 +46,7 @@ Our backend is based upon Django 5.2.4. Within this we utilise the Django REST F
 
 More information about our backend features can be found in the Django and Stripe Connect documentation. See [Database queries](https://docs.djangoproject.com/en/5.2/topics/db/queries/) and [Stripe Connect documentation](https://stripe.com/docs/connect). I have personalised information from these resources for SafeBill. Our implementation is our own.
 
-My original idea was not correct
+## My original idea was not correct
 
 Originally we had a generic method for releasing payments. Once a project was deemed to be complete, the full quote monies would then be released. Sellers would ask for money to be released and this would then be approved by a client.
 
@@ -58,7 +58,7 @@ Although not a typo, this approach was fundamentally incorrect. We had assumed t
 
 Therefore, I began again.
 
-Adding stages
+## Adding stages
 
 This time we re-designed our payment release process, this time basing it on a quote.
 
@@ -78,7 +78,7 @@ We are especially proud of our re-calculation functionality. Rather than simply 
 
 Money is then transferred seven days after being confirmed as paid. It is first moved onto a seller’s available balance and is then sent to their Stripe Connect account. Stripe then transfers the money within two business days.
 
-Payment release
+## Payment release
 
 This area of code was the most labour intensive for me to develop. Here is the central service:
 
@@ -128,7 +128,7 @@ The marketplace fee is calculated using `project.platform_fee_percentage`. As me
 
 Typically, a client’s escrow balance should fall and a seller’s balance should increase by the net money. In addition, a delayed payment for this net money is created. Seven days after this payment is created, the money is transferred.
 
-My afternoon’s learning
+## My afternoon’s learning
 
 Most commonly we experienced issues where:
 
@@ -146,7 +146,7 @@ To avoid the above situation, we ensured that quotes were both validated and pai
 
 Alongside never sharing keys, we invariably check data. These are essential requirements.
 
-Live data
+## Live data
 
 Below is real data that we use:
 
@@ -170,7 +170,7 @@ For example, if a project has a quoted price of 1,000 EUR and a client subsequen
 
 I must be candid about my lack of visual material. Sadly I do not have screenshots of our current dashboard. In addition, I do not have authentic server and API cost data. Therefore, the data detailed above is in fact from our code and configuration. Nevertheless, I favour presenting real data of this nature.
 
-Changes I would make
+## Changes I would make
 
 I would allow more than three stages for larger projects. Usually three stages are enough. Yet mandating a maximum of three does prompt early conversations about a project’s scope – which is good. Nevertheless, on occasion, a project really does require five stages.
 
@@ -180,7 +180,7 @@ Nonetheless, this is not an ideal method for small, fixed-price projects. If the
 
 Furthermore, VAT and SIRET assumptions would need to be changed for marketplaces in countries other than France. Although SafeBill is designed for and utilises French business identifiers and has a default VAT rate of twenty percent, this does not apply generally.
 
-Key learning points
+## Key learning points
 
 Above all, I learnt that our escrow functionality must fit within the existing client-seller communications. There was no need to invent new language. Instead, we needed to incorporate payment approvals.
 
@@ -190,16 +190,8 @@ Interestingly, clients do in fact want increased control.
 
 Giving clients the facility to gracefully withdraw from a project was successfully achieved.
 
-Questions
+## Questions
 
-If this blog post has saved you an afternoon, or if you have developed similar functionality and would like to discuss this, please add a comment. Which aspect of our payment functionality would you most like to modify?
+If this blog post has saved you an afternoon, or if you have developed similar functionality and would like to discuss this, get in touch via the contact page. Which aspect of our payment functionality would you most like to modify?
 
 Relatedly, there is guidance on how to accept a project invitation on SafeBill. Our quote chat functionality also recognises whether a project is purely for chatting or is indeed a project.
-
-About the author
-
-FalconXoft / Protonixs – developers of SafeBill (safebill.fr). I write about payments, escrow and marketplace platforms and share my development knowledge and experience.
-
-Published: 2026-11-26
-
-Last updated: 2026-11-26

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { getPublishedCategories } from "@/data/blog";
 import { siteConfig } from "@/lib/seo/site-config";
 
 const footerLinks = [
@@ -15,6 +16,7 @@ const footerLinks = [
 ];
 
 export default function Footer() {
+    const categories = getPublishedCategories();
     return (
         <footer className="site-footer">
             <div className="footer-inner">
@@ -27,6 +29,9 @@ export default function Footer() {
                     </p>
                 </div>
                 <nav className="footer-links" aria-label="Trust and site information">
+                    {categories.map((category) => (
+                        <Link href={`/category/${category.slug}`} key={category.slug}>{category.name}</Link>
+                    ))}
                     {footerLinks.map(([label, href]) => (
                         <Link href={href} key={href}>{label}</Link>
                     ))}

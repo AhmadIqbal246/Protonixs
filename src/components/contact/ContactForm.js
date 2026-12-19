@@ -51,21 +51,21 @@ export default function ContactForm() {
                     value={honeypot}
                 />
             </div>
-            <label>
+            <label htmlFor="contact-name">
                 Your name
-                <input className="field" autoComplete="name" maxLength={100} name="name" onChange={update("name")} required value={form.name} />
+                <input className="field" autoComplete="name" id="contact-name" maxLength={100} name="name" onChange={update("name")} required value={form.name} />
             </label>
-            <label>
+            <label htmlFor="contact-email">
                 Email address
-                <input className="field" autoComplete="email" maxLength={200} name="email" onChange={update("email")} required type="email" value={form.email} />
+                <input className="field" autoComplete="email" id="contact-email" maxLength={200} name="email" onChange={update("email")} required type="email" value={form.email} />
             </label>
-            <label>
+            <label htmlFor="contact-subject">
                 Subject
-                <input className="field" maxLength={150} name="subject" onChange={update("subject")} required value={form.subject} />
+                <input className="field" id="contact-subject" maxLength={150} name="subject" onChange={update("subject")} required value={form.subject} />
             </label>
-            <label>
+            <label htmlFor="contact-message">
                 Message
-                <textarea className="field" maxLength={5000} minLength={10} name="message" onChange={update("message")} required value={form.message} />
+                <textarea className="field" id="contact-message" maxLength={5000} minLength={10} name="message" onChange={update("message")} required value={form.message} />
             </label>
             {status.error ? <p className="form-error" role="alert">{status.error}</p> : null}
             {status.success ? <p className="form-success" role="status">Your message has been sent.</p> : null}

@@ -15,11 +15,13 @@ export default function PostListing({
     currentPage = 1,
     pageCount = 1,
     basePath = "/blog",
+    headingLevel = "h1",
 }) {
+    const HeadingTag = headingLevel;
     return (
         <>
             <header className="page-intro">
-                <h1>{title}</h1>
+                <HeadingTag>{title}</HeadingTag>
                 <p>{description}</p>
             </header>
             <section aria-label="Find articles" className="blog-tools">

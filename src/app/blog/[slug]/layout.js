@@ -1,6 +1,8 @@
 import { getPostBySlug, getAllPostSlugs } from "@/data/blog";
 import { buildBlogPostMetadata } from "@/lib/seo/metadata";
 
+export const dynamicParams = false;
+
 export async function generateStaticParams() {
     return getAllPostSlugs().map((slug) => ({ slug }));
 }

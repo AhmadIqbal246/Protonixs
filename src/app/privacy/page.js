@@ -1,6 +1,12 @@
 import EditorialPage from "@/components/pages/EditorialPage";
 import { buildMetadata } from "@/lib/seo/metadata";
 import { siteConfig } from "@/lib/seo/site-config";
+import { PRIVACY_LAST_UPDATED } from "@/config/site";
+
+function formatPolicyDate(value) {
+    return new Intl.DateTimeFormat("en", { dateStyle: "long", timeZone: "UTC" })
+        .format(new Date(`${value}T00:00:00Z`));
+}
 
 export const metadata = buildMetadata({
     title: "Privacy Policy | Protonixs Journal",
@@ -15,6 +21,7 @@ export default function PrivacyPage() {
             description="This policy explains what information may be collected when you use Protonixs Journal."
             path="/privacy"
         >
+            <p>Last updated: {formatPolicyDate(PRIVACY_LAST_UPDATED)}</p>
             <h2>Who operates this site</h2>
             <p>
                 Protonixs operates this website. You can contact us at{" "}
@@ -52,6 +59,38 @@ export default function PrivacyPage() {
                 consent management platform. This site does not currently provide that
                 consent platform. You can control cookies through your browser, although
                 blocking them may affect site preferences and third-party features.
+            </p>
+            <p>
+                Third-party vendors, including Google, use cookies to serve ads based on a
+                user&apos;s prior visits to this website or other websites.
+            </p>
+            <p>
+                Google&apos;s use of advertising cookies enables it and its partners to serve ads
+                to users based on their visit to this site and/or other sites on the Internet.
+            </p>
+            <p>
+                You can opt out of personalized advertising by visiting{" "}
+                <a href="https://adssettings.google.com" rel="noopener noreferrer" target="_blank">
+                    Google Ads Settings
+                </a>
+                {" "}or{" "}
+                <a href="https://www.aboutads.info" rel="noopener noreferrer" target="_blank">
+                    aboutads.info
+                </a>.
+            </p>
+            <h2>California privacy rights (CCPA)</h2>
+            <p>
+                If you are a California resident, you may request information about the
+                categories of personal information collected, the sources, and the purposes
+                of use. This site may collect identifiers such as name and email address when
+                you use the contact form, and technical information such as browser, device,
+                and page-visit data through analytics or advertising tags when those services
+                are enabled.
+            </p>
+            <p>
+                Protonixs Journal does not sell personal information. To request access to or
+                deletion of personal information we hold, email{" "}
+                <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>.
             </p>
             <h2>Sharing and retention</h2>
             <p>

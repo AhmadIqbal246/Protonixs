@@ -4,16 +4,9 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Moon, Sun } from "lucide-react";
 
-const categories = [
-    { name: "AI Tools", href: "/category/ai-tools" },
-    { name: "Web Development", href: "/category/web-development" },
-    { name: "Tech News", href: "/category/tech-news" },
-];
-
-export default function Navbar() {
+export default function Navbar({ categories = [] }) {
     const [menuOpen, setMenuOpen] = useState(false);
     const [theme, setTheme] = useState("light");
-
     useEffect(() => {
         try {
             const savedTheme = window.localStorage.getItem("protonixs-theme");
@@ -23,11 +16,10 @@ export default function Navbar() {
             } else {
                 setTheme(document.documentElement.dataset.theme === "dark" ? "dark" : "light");
             }
-        } catch (error) {
-            console.warn("Could not read the saved theme preference.", error);
+        } catch {
+            setTheme("light");
         }
     }, []);
-
     function toggleTheme() {
         const currentTheme = document.documentElement.dataset.theme === "dark" ? "dark" : "light";
         const nextTheme = currentTheme === "light" ? "dark" : "light";
@@ -35,11 +27,10 @@ export default function Navbar() {
         setTheme(nextTheme);
         try {
             window.localStorage.setItem("protonixs-theme", nextTheme);
-        } catch (error) {
-            console.warn("Could not save the selected theme.", error);
+        } catch {
+            return;
         }
     }
-
     return (
         <header className="site-header">
             <div className="header-inner">

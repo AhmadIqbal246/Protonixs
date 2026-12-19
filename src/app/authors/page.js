@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import Navbar from "@/components/layout/Navbar";
+import SiteHeader from "@/components/layout/SiteHeader";
 import Footer from "@/components/layout/Footer";
 import Breadcrumbs from "@/components/common/Breadcrumbs";
 import { authors, getPostsByAuthor } from "@/data/blog";
@@ -11,8 +11,8 @@ export const metadata = pageMetadata.authors;
 export default function AuthorsPage() {
     return (
         <div className="site-shell">
-            <Navbar />
-            <main className="site-main editorial-page">
+            <SiteHeader />
+            <main className="site-main editorial-page" id="main-content">
                 <Breadcrumbs items={[
                     { name: "Home", path: "/" },
                     { name: "Authors", path: "/authors" },
@@ -25,7 +25,7 @@ export default function AuthorsPage() {
                     {authors.map((author) => (
                         <article className="author-card" key={author.slug}>
                             <Image
-                                alt={author.name}
+                                alt={`Portrait of ${author.name}`}
                                 className="author-photo"
                                 height={68}
                                 src={author.image}

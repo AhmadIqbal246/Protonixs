@@ -1,11 +1,14 @@
-import Image from "next/image";
 import { notFound } from "next/navigation";
-import Navbar from "@/components/layout/Navbar";
+import SiteHeader from "@/components/layout/SiteHeader";
 import Footer from "@/components/layout/Footer";
 import Breadcrumbs from "@/components/common/Breadcrumbs";
 import PostListing from "@/components/blog/PostListing";
+import AuthorCard from "@/components/blog/AuthorCard";
 import { authors, getAuthorBySlug, getPostsByAuthor } from "@/data/blog";
 import { buildMetadata } from "@/lib/seo/metadata";
+import { AUTHOR_EMAIL, AUTHOR_SHORT_BIO } from "@/config/site";
+
+export const dynamicParams = false;
 
 export function generateStaticParams() {
     return authors.map(({ slug }) => ({ slug }));
@@ -18,7 +21,7 @@ export async function generateMetadata({ params }) {
     }
     return buildMetadata({
         title: `${author.name} | Protonixs Journal`,
-        description: author.bio,
+        description: AUTHOR_SHORT_BIO,
         path: `/authors/${author.slug}`,
     });
 }
@@ -28,29 +31,17 @@ export default function AuthorPage({ params }) {
     if (!author) notFound();
     return (
         <div className="site-shell">
-            <Navbar />
-            <main className="site-main editorial-page">
+            <SiteHeader />
+            <main className="site-main editorial-page" id="main-content">
                 <Breadcrumbs items={[
                     { name: "Home", path: "/" },
                     { name: "Authors", path: "/authors" },
                     { name: author.name, path: `/authors/${author.slug}` },
                 ]} />
-                <header className="author-card">
-                    <Image
-                        alt={author.name}
-                        className="author-photo"
-                        height={100}
-                        src={author.image}
-                        width={100}
-                    />
-                    <div>
-                        <h1>{author.name}</h1>
-                        <p>{author.role}</p>
-                        <p>{author.bio}</p>
-                        <a href={`mailto:${author.email}`}>Email the author</a>
-                    </div>
-                </header>
+                <AuthorCard heading="h1" photoSize={100} priority />
+                <p><a href={`mailto:${author.email || AUTHOR_EMAIL}`}>Email the author</a></p>
                 <PostListing
+                    headingLevel="h2"
                     title={`Articles by ${author.name}`}
                     description="Published articles by this author."
                     posts={getPostsByAuthor(author.slug)}
