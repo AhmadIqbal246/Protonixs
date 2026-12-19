@@ -1,12 +1,12 @@
 import { notFound } from "next/navigation";
-import Navbar from "@/components/layout/Navbar";
+import SiteHeader from "@/components/layout/SiteHeader";
 import Footer from "@/components/layout/Footer";
 import Breadcrumbs from "@/components/common/Breadcrumbs";
 import PostListing from "@/components/blog/PostListing";
 import { getAllTags, getPostsByTag } from "@/data/blog";
 import { buildMetadata } from "@/lib/seo/metadata";
 
-const pageSize = 8;
+export const dynamicParams = false;
 
 export function generateStaticParams() {
     return getAllTags().map(({ slug }) => ({ slug }));
@@ -17,24 +17,24 @@ export async function generateMetadata({ params }) {
     if (!tag) {
         return { title: "Tag Not Found | Protonixs Journal", robots: { index: false, follow: false } };
     }
+    const posts = getPostsByTag(tag.slug);
     return buildMetadata({
         title: `${tag.name} Articles | Protonixs Journal`,
         description: `Articles tagged ${tag.name} on Protonixs Journal.`,
         path: `/tag/${tag.slug}`,
+        noIndex: posts.length < 3,
+        follow: true,
     });
 }
 
-export default function TagPage({ params, searchParams = {} }) {
+export default function TagPage({ params }) {
     const tag = getAllTags().find((item) => item.slug === params.slug);
     if (!tag) notFound();
-    const page = Math.max(1, Number.parseInt(searchParams.page, 10) || 1);
     const posts = getPostsByTag(tag.slug);
-    const pageCount = Math.max(1, Math.ceil(posts.length / pageSize));
-    if (posts.length && page > pageCount) notFound();
     return (
         <div className="site-shell">
-            <Navbar />
-            <main className="site-main">
+            <SiteHeader />
+            <main className="site-main" id="main-content">
                 <Breadcrumbs items={[
                     { name: "Home", path: "/" },
                     { name: "Articles", path: "/blog" },
@@ -43,9 +43,7 @@ export default function TagPage({ params, searchParams = {} }) {
                 <PostListing
                     title={`Articles tagged “${tag.name}”`}
                     description={`Browse published articles tagged ${tag.name}.`}
-                    posts={posts.slice((page - 1) * pageSize, page * pageSize)}
-                    currentPage={page}
-                    pageCount={pageCount}
+                    posts={posts}
                     basePath={`/tag/${tag.slug}`}
                 />
             </main>

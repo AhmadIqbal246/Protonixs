@@ -1,0 +1,14 @@
+export const LINKEDIN_URL = "";
+export const GITHUB_URL = "";
+export const ADSENSE_CLIENT = "";
+export const PRIVACY_LAST_UPDATED = "2026-12-19";
+export const TERMS_EFFECTIVE_DATE = "2026-12-19";
+export const COOKIES_LAST_UPDATED = "2026-12-19";
+export const AUTHOR_NAME = "M. Ahmad Iqbal";
+export const AUTHOR_SLUG = "ahmad-iqbal";
+export const AUTHOR_ROLE = "Founder, Protonixs";
+export const AUTHOR_LOCATION = "Lahore, Pakistan";
+export const AUTHOR_PHOTO = "/OurTeam/Ahmad linked in.png";
+export const AUTHOR_EMAIL = "ahmad@protonixs.com";
+export const AUTHOR_SHORT_BIO = "M. Ahmad Iqbal is the founder of Protonixs, a full-stack developer based in Lahore, Pakistan.";
+export const AUTHOR_BIO = "M. Ahmad Iqbal is the founder of Protonixs and a full-stack developer based in Lahore, Pakistan. He builds and reviews web applications, AI tools, and production systems, then writes about that work on Protonixs Journal. The articles focus on specific implementation problems: escrow and staged payments, multi-tenant CRM workflows, read-only APIs, website-grounded chatbots, tenant isolation in retrieval systems, and live AI voice integrations. Each piece is meant to explain what was tried, what failed, and what held up in the actual project, with the stack, constraints, and observed results named clearly. He writes in the first person when the work is his own, and he separates tested behaviour from opinion so readers can judge the result for themselves. Ahmad reviews and edits every article before it is published. AI tools may assist with drafting or tightening language, but the technical claims, examples, and conclusions are checked against the work itself. If you find an error, use the contact page so the article can be corrected.";

@@ -1,5 +1,11 @@
 import EditorialPage from "@/components/pages/EditorialPage";
 import { buildMetadata } from "@/lib/seo/metadata";
+import { COOKIES_LAST_UPDATED } from "@/config/site";
+
+function formatPolicyDate(value) {
+    return new Intl.DateTimeFormat("en", { dateStyle: "long", timeZone: "UTC" })
+        .format(new Date(`${value}T00:00:00Z`));
+}
 
 export const metadata = buildMetadata({
     title: "Cookie Policy | Protonixs Journal",
@@ -10,6 +16,7 @@ export const metadata = buildMetadata({
 export default function CookiesPage() {
     return (
         <EditorialPage title="Cookie Policy" path="/cookies">
+            <p>Last updated: {formatPolicyDate(COOKIES_LAST_UPDATED)}</p>
             <h2>What cookies and browser storage do</h2>
             <p>
                 Cookies are small files stored by a website or a third party in your
@@ -40,6 +47,16 @@ export default function CookiesPage() {
                 cookies may prevent analytics or advertising features from working as
                 intended. Your theme preference is stored in local browser storage and can
                 be cleared with the rest of the site data.
+            </p>
+            <p>
+                You can opt out of personalized advertising by visiting{" "}
+                <a href="https://adssettings.google.com" rel="noopener noreferrer" target="_blank">
+                    Google Ads Settings
+                </a>
+                {" "}or{" "}
+                <a href="https://www.aboutads.info" rel="noopener noreferrer" target="_blank">
+                    aboutads.info
+                </a>.
             </p>
         </EditorialPage>
     );

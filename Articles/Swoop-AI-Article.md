@@ -38,7 +38,7 @@ There are a number of services utilised within my offering. Firstly, a backend b
 
 In short, my offering can be broken down into six stages. Sites can be crawled. Information can then be processed and chunked. These chunks are embedded and stored in a vector database. Appropriate information is retrieved. This is then re-ranked. Finally, the best information is passed to a language model. Along with this information is a prompt to ensure that the language model only uses the information I provide.
 
-Chatbot That Made Up My Pricing
+## Chatbot That Made Up My Pricing
 
 Initially, I aimed to create a basic version of my offering. Input a URL. Retrieve information from the website. Provide answers to queries. Unfortunately, I had it backwards. Rather than the crawling process being the most complex part, it was in fact all the other elements which presented difficulty.
 
@@ -54,7 +54,7 @@ Prior to further analysis, I also analysed the financial aspects of my offering.
 
 Furthermore, my original offering lacked significant history functionality. Again, I had not progressed this far. I had successfully reached the query answering stage, but the answers were still inaccurate.
 
-Why My Initial Offering Wasn’t Sufficient
+## Why My Initial Offering Wasn’t Sufficient
 
 During my initial development, I largely bypassed processing. I had also utilised a generic crawler. Consequently, along with desired information, the crawler was returning superfluous data – for example cookie statements, menus and footer text.
 
@@ -66,9 +66,9 @@ Finally, my language model was prompted in the standard manner. There were no re
 
 Although each individual issue was not major, collectively they transformed my offering from an assistant to a fabricator.
 
-Redevelopment
+## Redevelopment
 
-Crawling
+### Crawling
 
 I selected Crawl4AI to crawl websites. Crucially, this tool employs a headless browser. Many business websites are structured as React applications and so merely provide an empty template for you to fill in. Without a headless browser, I would have lost a week of development time.
 
@@ -80,7 +80,7 @@ Within my filtering process, pages are firstly restricted to those belonging to 
 
 Legal pages are also excluded. You wouldn’t want your AI assistant to engage in a discussion about your privacy policy, for example, when a customer is in fact seeking information regarding their refund rights.
 
-Cleaning and Chunking
+### Cleaning and Chunking
 
 Whilst the raw markdown produced by the crawler was improved upon, further processing was still necessary.
 
@@ -90,7 +90,7 @@ A trail is then added to each chunk. This comprises of both the URL and page tit
 
 Chunks are approximately three hundred words in length. Should a paragraph exceed this limit, a new chunk is commenced. Indeed, I also disregard small chunks as these lack real meaning.
 
-Searching and Re-ranking
+### Searching and Re-ranking
 
 Vectors are stored in Pinecone. Each namespace corresponds to a domain. As such, data relating to one client is never mixed with that of another. This was fundamental to my offering.
 
@@ -100,7 +100,7 @@ Similarity searching is undertaken. The top thirty results are then re-ranked us
 
 Chunks scoring highly are selected. Furthermore, I restrict the volume of context provided to the language model to approximately three thousand five hundred characters. This meant that I had to effectively search for, and not simply input all of a website’s information, in order to remain within this limit.
 
-Prompt
+### Prompt
 
 Undeniably, a great deal of my effort was invested in this area.
 
@@ -112,7 +112,7 @@ Further guidance within the prompt dictates the tone of my assistant. It should 
 
 Finally, my language model operates at a low temperature of zero point one. Certainly this helped although the prompt was largely responsible for the outcome.
 
-Deploying The Widget
+## Deploying The Widget
 
 The frontend is a basic JavaScript code snippet. It is served through an API route. It accesses a configuration object and deploys a chat bubble. Tokens are streamed from the backend using server sent events.
 
@@ -120,7 +120,7 @@ My assistant can be re-branded within my dashboard. This includes theme, text an
 
 Significantly, there is also an instruction which, when clicked within the chat bubble, will reveal my offerings admin panel. The owner can then amend my API key without having to exit the chat.
 
-Important Metrics
+## Important Metrics
 
 I feel it is essential that I share metrics with you. Vague information is to be avoided.
 
@@ -140,7 +140,7 @@ Within my demo offering, five, twenty five and fifty chats can occur per domain 
 
 My vector search has a twenty five second time out. My language model has a forty five second time out. Finally, my crawler has a sixty second page time out.
 
-Areas Of Limitation
+## Areas Of Limitation
 
 As mentioned above, nothing is ever truly complete.
 
@@ -150,46 +150,10 @@ Only one website can be entered on my free plan. Within my demo offering, five c
 
 Sites which are frequently updated or which feature extensive documentation structures are poorly suited to my offering.
 
-Going Forward
+## Going Forward
 
 I would look to enhance my offering so that it can better manage substantial volumes of information. I would also endeavour to improve subsequent querying and develop the ability to pass sub-queries to my retriever.
 
-Key Learning
+## Key Learning
 
 As mentioned, the integrity of my assistant is reliant upon that of my pipeline. Despite an excellent prompt, it was not solely this which ensured accuracy. Equally important was my decision regarding what not to supply to my language model. Hence, my retrieval process.
-
----
-
-Final Output
-
-1. Optimised Article Title
-
-How I Built an AI Chatbot That Only Answers From Your Website
-
-2. Meta Description
-
-Fed up of AI assistants making up information about a website, I developed my own which does not. Below I explain how I created my offering. I have utilised website crawling, chunking, vector search, re-ranking and a restrictive prompt to ensure my AI remains accurate.
-
-3. Suggested URL Slug
-
-/how-i-built-ai-chatbot-that-only-answers-from-website-content
-
-4. Primary and Secondary Keywords
-
-Primary
-
-AI chatbot that answers from website content
-
-RAG chatbot
-
-Website AI assistant
-
-Secondary
-
-Build a RAG chatbot with Pinecone
-
-OpenAI GPT knowledge base chatbot
-
-Crawl4AI chatbot
-
-Embeddable AI chatbot for business website

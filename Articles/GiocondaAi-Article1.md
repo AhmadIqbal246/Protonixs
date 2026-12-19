@@ -4,7 +4,7 @@ Information about the deep-crawl, embedding and 1-click flow within Gioconda.
 
 ---
 
-Problem
+## Problem
 
 Initially, I wanted to investigate how the 1-click AI agent creation flow works. According to marketing documentation, the user can load their own content and the system will then automatically divide this, create embeddings, and deliver a trained AI agent. Investigation of the code and data flow has however shown that this process is in fact more complicated.
 
@@ -12,7 +12,7 @@ Having spent several evenings tracing the code through to the `deep_crawl`, `pyt
 
 ---
 
-Understanding: "It's Just Crawl4ai"
+## Understanding: "It's Just Crawl4ai"
 
 I had originally thought that the Python Flask API (situated in the `/pineconeapi/` folder) probably just called a crawl4ai function and that the Node.js server was then likely to trigger this. This seems a straightforward approach.
 
@@ -26,11 +26,11 @@ Never assume that a system comprises just a series of relays. Frequently it is t
 
 ---
 
-Deep-Crawl and Embedding
+## Deep-Crawl and Embedding
 
 My investigation of the deep-crawl and embedding system resulted in the following conclusions:
 
-1. Node.js
+### Node.js
 
 On initiation of 1-click setup, a request is directed to `server/utils/oneClickUtilities/oneClickService.js` where:
 
@@ -42,7 +42,7 @@ On initiation of 1-click setup, a request is directed to `server/utils/oneClickU
 
 Whilst deep-crawling occurs, the `crawlerService.js` file is employed alongside Playwright. Within this file, the values of `CRAWL_MAX_PAGES` (default 3000) and `CRAWL_RESPECT_ROBOTS` are referenced. Crawled pages are then added to the `crawled_pages` table and also streamed to the requesting party in NDJSON format.
 
-2. Page threshold
+### Page threshold
 
 Now things start to get interesting. During the deep-crawl, page numbers are continually tracked and logged.
 
@@ -68,7 +68,7 @@ Therefore,
 
 >50 pages: An agent will be pre-allocated. However, the raw-embed finalisation method must then be used.
 
-3. Concurrent embedding
+### Concurrent embedding
 
 Whilst deep-crawling, pages are simultaneously streamed to the streaming embedder:
 
@@ -82,7 +82,7 @@ Using an asynchronous `tryOffer()` function, if the embedder’s page queue is f
 
 For a considerable period I was perplexed as to why certain pages seemed not to be embedded. This is due to the back pressure implemented by `tryOffer()`. If the embedder cannot keep up with the rate of pages coming in then these pages will be marked as `embedded=false` and will then be embedded in post-crawl. Thus even though some pages are embedded post-crawl, the live deep-crawl will never be impeded.
 
-4. Post-crawl flow
+### Post-crawl flow
 
 There is then a permanent post-crawl flow which is executed:
 
@@ -96,7 +96,7 @@ There is then a permanent post-crawl flow which is executed:
 
 This dual flow ensures that every page is either embedded or explicitly marked as un-embeddable. Plus, it prevents a potential deep-crawl time-out if the embedder becomes slow during the deep-crawl.
 
-5. Switching mode
+### Switching mode
 
 The key indicator of whether an agent is created using curated Q&A or raw-embedding is given by the boolean `useRawEmbedding = rawEmbedder.isCommitted()`.
 
@@ -110,6 +110,6 @@ To summarise then, it is this single boolean – whether or not the embedder has
 
 ---
 
-Time-Outs
+## Time-Outs
 
 The time-out configuration in `oneClickConfig.js` is very impressive. All sub-time-outs are necessarily shorter than their parent time-out. The main time-out is `ONE_CLICK_SETUP_TIMEOUT_MS` (default is 1 hour).

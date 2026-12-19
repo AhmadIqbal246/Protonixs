@@ -1,47 +1,62 @@
 import { siteConfig } from "@/lib/seo/site-config";
-import { authors, categories, getAllPostSlugs, getAllTags, getPostsByCategory } from "@/data/blog";
+import {
+    authors,
+    getAllPosts,
+    getIndexableTags,
+    getNewestPostDate,
+    getPostLastModified,
+    getPostsByAuthor,
+    getPostsByCategory,
+    getPostsByTag,
+    getPublishedCategories,
+} from "@/data/blog";
+
+function toDate(value) {
+    return new Date(`${value}T00:00:00Z`);
+}
 
 export default function sitemap() {
+    const posts = getAllPosts();
+    const newest = getNewestPostDate(posts) || "2026-11-26";
     const staticRoutes = [
-        "",
-        "/blog",
-        "/about",
-        "/contact",
-        "/privacy",
-        "/terms",
-        "/disclaimer",
-        "/cookies",
-        "/affiliate-disclosure",
-        "/authors",
+        ["", newest, "weekly", 1],
+        ["/blog", newest, "weekly", 0.8],
+        ["/about", newest, "monthly", 0.6],
+        ["/contact", newest, "monthly", 0.5],
+        ["/privacy", newest, "monthly", 0.4],
+        ["/terms", newest, "monthly", 0.4],
+        ["/disclaimer", newest, "monthly", 0.4],
+        ["/cookies", newest, "monthly", 0.4],
+        ["/affiliate-disclosure", newest, "monthly", 0.4],
+        ["/authors", newest, "monthly", 0.5],
     ];
-    const now = new Date();
-    const staticEntries = staticRoutes.map((route) => ({
+    const staticEntries = staticRoutes.map(([route, lastModified, changeFrequency, priority]) => ({
         url: `${siteConfig.url}${route}`,
-        lastModified: now,
-        changeFrequency: route === "" ? "weekly" : "monthly",
-        priority: route === "" ? 1 : 0.7,
+        lastModified: toDate(lastModified),
+        changeFrequency,
+        priority,
     }));
-    const categoryEntries = categories.filter(({ slug }) => getPostsByCategory(slug).length > 0).map(({ slug }) => ({
+    const categoryEntries = getPublishedCategories().map(({ slug }) => ({
         url: `${siteConfig.url}/category/${slug}`,
-        lastModified: now,
+        lastModified: toDate(getNewestPostDate(getPostsByCategory(slug)) || newest),
         changeFrequency: "weekly",
         priority: 0.6,
     }));
     const authorEntries = authors.map(({ slug }) => ({
         url: `${siteConfig.url}/authors/${slug}`,
-        lastModified: now,
+        lastModified: toDate(getNewestPostDate(getPostsByAuthor(slug)) || newest),
         changeFrequency: "monthly",
         priority: 0.5,
     }));
-    const tagEntries = getAllTags().map(({ slug }) => ({
+    const tagEntries = getIndexableTags().map(({ slug }) => ({
         url: `${siteConfig.url}/tag/${slug}`,
-        lastModified: now,
+        lastModified: toDate(getNewestPostDate(getPostsByTag(slug)) || newest),
         changeFrequency: "monthly",
         priority: 0.4,
     }));
-    const articleEntries = getAllPostSlugs().map((slug) => ({
-        url: `${siteConfig.url}/blog/${slug}`,
-        lastModified: now,
+    const articleEntries = posts.map((post) => ({
+        url: `${siteConfig.url}/blog/${post.slug}`,
+        lastModified: toDate(getPostLastModified(post)),
         changeFrequency: "monthly",
         priority: 0.8,
     }));

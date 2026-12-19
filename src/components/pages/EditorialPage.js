@@ -1,12 +1,12 @@
-import Navbar from "@/components/layout/Navbar";
+import SiteHeader from "@/components/layout/SiteHeader";
 import Footer from "@/components/layout/Footer";
 import Breadcrumbs from "@/components/common/Breadcrumbs";
 
 export default function EditorialPage({ title, description, path, children }) {
     return (
         <div className="site-shell">
-            <Navbar />
-            <main className="site-main editorial-page">
+            <SiteHeader />
+            <main className="site-main editorial-page" id="main-content">
                 <Breadcrumbs items={[
                     { name: "Home", path: "/" },
                     { name: title, path },
